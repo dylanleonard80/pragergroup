@@ -7,15 +7,19 @@ import { Footer } from "@/components/layout/footer";
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  display: "swap",
+  display: "block",
   weight: ["400", "500", "600", "700"],
+  preload: true,
+  fallback: ["Georgia", "serif"],
 });
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
-  display: "swap",
+  display: "block",
   weight: ["400", "500", "600", "700"],
+  preload: true,
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -41,7 +45,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${dmSans.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              document.documentElement.classList.add('no-transitions');
+              window.addEventListener('load', function() {
+                document.fonts.ready.then(function() {
+                  document.documentElement.classList.remove('no-transitions');
+                  document.documentElement.classList.add('fonts-loaded');
+                });
+              });
+            `,
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col antialiased bg-cream-50">
         <Header />
         <main className="flex-1">{children}</main>

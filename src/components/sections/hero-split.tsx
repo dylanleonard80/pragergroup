@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -7,13 +5,14 @@ export function HeroSplit() {
   return (
     <section className="relative min-h-screen pt-24">
       {/* Video Background */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden bg-navy-950">
         <video
           autoPlay
           loop
           muted
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
+          poster="/images/hero-poster.jpg"
         >
           <source src="/images/hero-video.webm" type="video/webm" />
         </video>

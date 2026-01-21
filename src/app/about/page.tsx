@@ -177,27 +177,29 @@ export default function AboutPage() {
 
       {/* Values */}
       <SectionWrapper>
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-display text-navy-900 mb-4">
-            Our Values
-          </h2>
-          <p className="text-navy-600 text-lg max-w-2xl mx-auto">
-            These core principles guide our decisions and shape our culture.
-          </p>
-        </div>
+        <div>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-display text-navy-900 mb-4">
+              Our Values
+            </h2>
+            <p className="text-navy-600 text-lg max-w-2xl mx-auto">
+              These core principles guide our decisions and shape our culture.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {values.map((value) => (
-            <div key={value.title} className="text-center">
-              <div className="inline-flex items-center justify-center w-14 h-14 bg-navy-950 mb-4">
-                <value.icon className="w-7 h-7 text-gold-500" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {values.map((value) => (
+              <div key={value.title} className="text-center">
+                <div className="inline-flex items-center justify-center w-14 h-14 bg-navy-950 mb-4">
+                  <value.icon className="w-7 h-7 text-gold-500" />
+                </div>
+                <h3 className="text-xl font-display text-navy-900 mb-2">
+                  {value.title}
+                </h3>
+                <p className="text-navy-600">{value.description}</p>
               </div>
-              <h3 className="text-xl font-display text-navy-900 mb-2">
-                {value.title}
-              </h3>
-              <p className="text-navy-600">{value.description}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </SectionWrapper>
 

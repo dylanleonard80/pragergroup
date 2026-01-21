@@ -52,6 +52,13 @@ body {
   font-feature-settings: "kern" 1, "liga" 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Prevent layout shift from font loading */
+  text-rendering: optimizeLegibility;
+}
+
+/* Prevent flash during initial load */
+html:not(.fonts-loaded) body {
+  visibility: visible;
 }
 
 /* Elegant Typography */
@@ -74,11 +81,17 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-navy-950);
 }
 
-/* Smooth transitions - more refined timing */
-* {
+/* Smooth transitions - only for interactive elements */
+a, button, input, textarea, select,
+[role="button"], .hover-lift, .transition-colors {
   transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform, filter;
   transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
   transition-duration: 300ms;
+}
+
+/* Disable transitions on page load to prevent flash */
+.no-transitions * {
+  transition: none !important;
 }
 
 /* Custom scrollbar */
